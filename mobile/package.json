@@ -1,0 +1,16 @@
+{
+  "name": "yt-downloader-pro-android",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "tauri": "tauri",
+    "build": "tauri build",
+    "android:init": "tauri android init",
+    "android:dev": "tauri android dev",
+    "android:apk": "tauri android build --apk --target aarch64 x86_64"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2"
+  }
+}

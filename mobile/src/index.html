@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#10131c" />
+    <title>YT Downloader Pro</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script type="module" src="/main.js" defer></script>
+  </head>
+  <body>
+    <main class="app">
+      <header class="topbar">
+        <div class="brand-mark" aria-hidden="true">↓</div>
+        <div>
+          <p class="eyebrow">YT DOWNLOADER PRO</p>
+          <h1>Загрузки</h1>
+        </div>
+        <button id="theme-toggle" class="icon-button" type="button" aria-label="Сменить тему">◐</button>
+      </header>
+
+      <section class="card url-card">
+        <label for="urls">Ссылки на видео</label>
+        <textarea id="urls" rows="3" placeholder="Вставьте ссылку или несколько ссылок"></textarea>
+        <button id="info-button" class="button secondary full" type="button">Получить информацию</button>
+        <div id="info-result" class="info-result" hidden></div>
+      </section>
+
+      <section class="card">
+        <div class="section-heading">
+          <h2>Параметры</h2>
+          <span class="muted">Настройки загрузки</span>
+        </div>
+        <label for="mode">Режим</label>
+        <select id="mode">
+          <option value="video">Видео</option>
+          <option value="playlist">Плейлист</option>
+        </select>
+
+        <div class="field-grid">
+          <div>
+            <label for="format">Формат</label>
+            <select id="format">
+              <option value="video">Видео (MP4)</option>
+              <option value="audio">Только аудио (MP3)</option>
+            </select>
+          </div>
+          <div>
+            <label for="quality">Качество</label>
+            <select id="quality">
+              <option>Лучшее</option>
+              <option>1080p</option>
+              <option>720p</option>
+              <option>480p</option>
+              <option>360p</option>
+            </select>
+          </div>
+        </div>
+
+        <label for="proxy">Прокси <span class="muted">(необязательно)</span></label>
+        <input id="proxy" type="url" inputmode="url" placeholder="http://user:pass@proxy:8080" />
+
+        <div class="setting-row">
+          <div>
+            <strong>Уведомления</strong>
+            <small>Сообщать о завершении очереди</small>
+          </div>
+          <input id="notifications" class="switch" type="checkbox" checked />
+        </div>
+      </section>
+
+      <section class="card destination">
+        <div>
+          <h2>Сохранение</h2>
+          <p id="download-folder" class="muted">Папка приложения</p>
+        </div>
+        <button id="show-folder" class="button secondary" type="button">Выбрать папку</button>
+      </section>
+
+      <div class="actions">
+        <button id="download-button" class="button primary" type="button">Начать загрузку</button>
+        <button id="cancel-button" class="button danger" type="button" disabled>Отменить</button>
+        <button id="history-button" class="button secondary" type="button">История</button>
+        <button id="update-ytdlp-button" class="button secondary" type="button">Обновить yt-dlp</button>
+      </div>
+
+      <section class="card progress-card">
+        <div class="progress-label">
+          <strong id="status">Готово к загрузке</strong>
+          <span id="percent">0%</span>
+        </div>
+        <progress id="progress" max="1" value="0"></progress>
+        <p id="detail" class="muted">Всего: 0 · Успешно: 0 · Ошибки: 0</p>
+        <pre id="log" aria-live="polite"></pre>
+      </section>
+
+      <section id="history-panel" class="card" hidden>
+        <div class="section-heading">
+          <h2>История</h2>
+          <button id="close-history" class="text-button" type="button">Закрыть</button>
+        </div>
+        <div id="history-list" class="history-list"></div>
+      </section>
+      <footer class="footer-note">
+        <p>Загружайте только материалы, на которые у вас есть права.</p>
+        <p>© Aziz Sadonov. Все права защищены.</p>
+      </footer>
+    </main>
+  </body>
+</html>

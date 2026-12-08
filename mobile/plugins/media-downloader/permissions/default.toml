@@ -1,0 +1,18 @@
+[default]
+description = "Default permissions for the mobile downloader"
+permissions = [
+  "allow-get-app-info",
+  "allow-get-info",
+  "allow-get-history",
+  "allow-update-ytdlp",
+  "allow-start-download",
+  "allow-cancel-download",
+  "allow-open-download-folder",
+  "allow-register-listener",
+]
+
+[[permission]]
+identifier = "allow-register-listener"
+description = "Enables registration of mobile plugin event listeners."
+commands.allow = ["registerListener"]
+platforms = ["android"]
